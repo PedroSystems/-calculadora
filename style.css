@@ -1,0 +1,602 @@
+/* ============================================
+   CALCULADORA MODERNA - CSS COMPLETO
+   ============================================ */
+
+/* ============================================
+   1. RESET E VARIÁVEIS
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Tema Escuro (padrão) */
+    --bg-primary: #0a0a0a;
+    --bg-secondary: #1a1a1a;
+    --bg-calculator: #1e1e1e;
+    --bg-display: #0d0d0d;
+    --bg-btn-number: #2a2a2a;
+    --bg-btn-number-hover: #3a3a3a;
+    --bg-btn-operator: #1a1a1a;
+    --bg-btn-operator-hover: #2a2a2a;
+    --bg-btn-function: #1a1a1a;
+    --bg-btn-function-hover: #2a2a2a;
+    --bg-btn-equals: #0066ff;
+    --bg-btn-equals-hover: #0055dd;
+    --bg-history: #141414;
+    --text-primary: #ffffff;
+    --text-secondary: #888888;
+    --text-display: #ffffff;
+    --text-result: #0066ff;
+    --border-color: #2a2a2a;
+    --shadow-color: rgba(0, 0, 0, 0.5);
+    --accent-color: #0066ff;
+    --accent-hover: #0055dd;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Tema Claro */
+[data-theme="light"] {
+    --bg-primary: #f0f0f0;
+    --bg-secondary: #ffffff;
+    --bg-calculator: #ffffff;
+    --bg-display: #f8f8f8;
+    --bg-btn-number: #e8e8e8;
+    --bg-btn-number-hover: #d8d8d8;
+    --bg-btn-operator: #f0f0f0;
+    --bg-btn-operator-hover: #e0e0e0;
+    --bg-btn-function: #f0f0f0;
+    --bg-btn-function-hover: #e0e0e0;
+    --bg-btn-equals: #0066ff;
+    --bg-btn-equals-hover: #0055dd;
+    --bg-history: #f8f8f8;
+    --text-primary: #1a1a1a;
+    --text-secondary: #666666;
+    --text-display: #1a1a1a;
+    --text-result: #0066ff;
+    --border-color: #dddddd;
+    --shadow-color: rgba(0, 0, 0, 0.1);
+}
+
+/* ============================================
+   2. CORPO E CONTAINER
+   ============================================ */
+body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: var(--transition);
+    padding: 20px;
+}
+
+.calculator-container {
+    width: 100%;
+    max-width: 420px;
+    animation: fadeInUp 0.6s ease;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+   3. CALCULADORA PRINCIPAL
+   ============================================ */
+.calculator {
+    background: var(--bg-calculator);
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0 20px 60px var(--shadow-color);
+    border: 1px solid var(--border-color);
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.calculator::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at 30% 30%, 
+                rgba(0, 102, 255, 0.03) 0%, 
+                transparent 70%);
+    pointer-events: none;
+}
+
+/* ============================================
+   4. CABEÇALHO
+   ============================================ */
+.calculator-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.calculator-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.calculator-title i {
+    color: var(--accent-color);
+    font-size: 20px;
+}
+
+.calculator-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.action-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+}
+
+.action-btn:hover {
+    background: var(--bg-btn-number);
+    color: var(--text-primary);
+}
+
+/* ============================================
+   5. DISPLAY
+   ============================================ */
+.display {
+    background: var(--bg-display);
+    border-radius: 16px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-end;
+    position: relative;
+    border: 1px solid var(--border-color);
+    transition: var(--transition);
+}
+
+.expression {
+    color: var(--text-secondary);
+    font-size: 16px;
+    min-height: 24px;
+    text-align: right;
+    word-wrap: break-word;
+    width: 100%;
+    transition: var(--transition);
+}
+
+.result {
+    color: var(--text-display);
+    font-size: 48px;
+    font-weight: 300;
+    text-align: right;
+    width: 100%;
+    transition: var(--transition);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.result.error {
+    color: #ff3333;
+    font-size: 24px;
+}
+
+.memory-indicator {
+    position: absolute;
+    top: 12px;
+    left: 16px;
+    color: var(--accent-color);
+    font-size: 12px;
+    opacity: 0;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.memory-indicator.active {
+    opacity: 1;
+}
+
+/* ============================================
+   6. TECLADO
+   ============================================ */
+.keyboard {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.btn {
+    padding: 18px 8px;
+    border: none;
+    border-radius: 12px;
+    font-size: 20px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn:active::after {
+    width: 300px;
+    height: 300px;
+}
+
+/* Números */
+.btn-number {
+    background: var(--bg-btn-number);
+    color: var(--text-primary);
+}
+
+.btn-number:hover {
+    background: var(--bg-btn-number-hover);
+    transform: translateY(-2px);
+}
+
+/* Operadores */
+.btn-operator {
+    background: var(--bg-btn-operator);
+    color: var(--accent-color);
+    font-weight: 600;
+}
+
+.btn-operator:hover {
+    background: var(--bg-btn-operator-hover);
+    transform: translateY(-2px);
+}
+
+/* Funções */
+.btn-function {
+    background: var(--bg-btn-function);
+    color: var(--text-secondary);
+    font-size: 16px;
+}
+
+.btn-function:hover {
+    background: var(--bg-btn-function-hover);
+    transform: translateY(-2px);
+}
+
+.btn-function i {
+    font-size: 18px;
+}
+
+/* Igual */
+.btn-equals {
+    background: var(--bg-btn-equals);
+    color: white;
+    font-size: 24px;
+    font-weight: 700;
+    grid-column: span 1;
+}
+
+.btn-equals:hover {
+    background: var(--bg-btn-equals-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 102, 255, 0.3);
+}
+
+/* Botão zero ocupa 2 colunas */
+.btn-number[data-value="0"] {
+    grid-column: span 2;
+}
+
+/* ============================================
+   7. HISTÓRICO
+   ============================================ */
+.history-panel {
+    background: var(--bg-history);
+    border-radius: 12px;
+    margin-top: 8px;
+    border: 1px solid var(--border-color);
+    max-height: 200px;
+    display: flex;
+    flex-direction: column;
+    transition: var(--transition);
+    overflow: hidden;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 14px;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.clear-history-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.clear-history-btn:hover {
+    color: #ff3333;
+    background: rgba(255, 0, 0, 0.1);
+}
+
+.history-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px 0;
+    max-height: 150px;
+}
+
+.history-list::-webkit-scrollbar {
+    width: 4px;
+}
+
+.history-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.history-list::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 2px;
+}
+
+.history-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    padding: 30px 20px;
+    font-size: 14px;
+    gap: 8px;
+}
+
+.history-empty i {
+    font-size: 32px;
+    opacity: 0.3;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 16px;
+    transition: var(--transition);
+    cursor: pointer;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.history-item:hover {
+    background: var(--bg-btn-number);
+}
+
+.history-item .history-expr {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.history-item .history-result {
+    color: var(--text-primary);
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.history-item .history-copy {
+    color: var(--text-secondary);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: var(--transition);
+    font-size: 12px;
+}
+
+.history-item .history-copy:hover {
+    color: var(--accent-color);
+    background: rgba(0, 102, 255, 0.1);
+}
+
+/* ============================================
+   8. RESPONSIVIDADE
+   ============================================ */
+@media (max-width: 480px) {
+    .calculator-container {
+        padding: 0;
+    }
+
+    .calculator {
+        padding: 16px;
+        border-radius: 16px;
+    }
+
+    .display {
+        min-height: 100px;
+        padding: 16px 20px;
+    }
+
+    .result {
+        font-size: 36px;
+    }
+
+    .expression {
+        font-size: 14px;
+    }
+
+    .btn {
+        padding: 14px 6px;
+        font-size: 18px;
+        border-radius: 10px;
+    }
+
+    .btn-function {
+        font-size: 14px;
+    }
+
+    .btn-equals {
+        font-size: 20px;
+    }
+
+    .calculator-title {
+        font-size: 14px;
+    }
+
+    .history-panel {
+        max-height: 150px;
+    }
+}
+
+@media (max-width: 380px) {
+    .calculator {
+        padding: 12px;
+    }
+
+    .btn {
+        padding: 12px 4px;
+        font-size: 16px;
+    }
+
+    .result {
+        font-size: 28px;
+    }
+
+    .keyboard {
+        gap: 6px;
+    }
+}
+
+/* ============================================
+   9. ANIMAÇÕES E UTILITÁRIOS
+   ============================================ */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.history-item {
+    animation: slideIn 0.3s ease;
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+/* Feedback de cópia */
+.copy-feedback {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--bg-calculator);
+    color: var(--text-primary);
+    padding: 12px 24px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 10px 30px var(--shadow-color);
+    font-size: 14px;
+    z-index: 999;
+    animation: fadeInUp 0.4s ease;
+}
+
+/* ============================================
+   10. TEMA CLARO - AJUSTES ESPECÍFICOS
+   ============================================ */
+[data-theme="light"] .btn-number {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="light"] .btn-number:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .btn-equals:hover {
+    box-shadow: 0 8px 25px rgba(0, 102, 255, 0.4);
+}
+
+[data-theme="light"] .history-item:hover {
+    background: rgba(0, 0, 0, 0.03);
+}
+
+/* ============================================
+   11. SCROLLBAR PERSONALIZADA (GLOBAL)
+   ============================================ */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-secondary);
+}

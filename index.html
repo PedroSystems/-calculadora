@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Moderna</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="calculator-container">
+        <div class="calculator">
+            <!-- Cabeçalho -->
+            <div class="calculator-header">
+                <div class="calculator-title">
+                    <i class="fas fa-calculator"></i>
+                    <span>Calculadora</span>
+                </div>
+                <div class="calculator-actions">
+                    <button id="clearHistory" class="action-btn" title="Limpar Histórico">
+                        <i class="fas fa-trash-alt"></i>
+                    </button>
+                    <button id="toggleTheme" class="action-btn" title="Alternar Tema">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Display -->
+            <div class="display">
+                <div class="expression" id="expression"></div>
+                <div class="result" id="result">0</div>
+                <div class="memory-indicator" id="memoryIndicator">
+                    <i class="fas fa-database"></i> M
+                </div>
+            </div>
+
+            <!-- Teclado -->
+            <div class="keyboard">
+                <!-- Primeira linha -->
+                <button class="btn btn-function" data-value="clear">AC</button>
+                <button class="btn btn-function" data-value="backspace">
+                    <i class="fas fa-delete-left"></i>
+                </button>
+                <button class="btn btn-function" data-value="percent">%</button>
+                <button class="btn btn-operator" data-value="÷">÷</button>
+
+                <!-- Segunda linha -->
+                <button class="btn btn-number" data-value="7">7</button>
+                <button class="btn btn-number" data-value="8">8</button>
+                <button class="btn btn-number" data-value="9">9</button>
+                <button class="btn btn-operator" data-value="×">×</button>
+
+                <!-- Terceira linha -->
+                <button class="btn btn-number" data-value="4">4</button>
+                <button class="btn btn-number" data-value="5">5</button>
+                <button class="btn btn-number" data-value="6">6</button>
+                <button class="btn btn-operator" data-value="-">−</button>
+
+                <!-- Quarta linha -->
+                <button class="btn btn-number" data-value="1">1</button>
+                <button class="btn btn-number" data-value="2">2</button>
+                <button class="btn btn-number" data-value="3">3</button>
+                <button class="btn btn-operator" data-value="+">+</button>
+
+                <!-- Quinta linha -->
+                <button class="btn btn-function" data-value="sqrt">
+                    <i class="fas fa-square-root-variable"></i>
+                </button>
+                <button class="btn btn-number" data-value="0">0</button>
+                <button class="btn btn-number" data-value=".">.</button>
+                <button class="btn btn-equals" data-value="=">=</button>
+
+                <!-- Sexta linha (funções extras) -->
+                <button class="btn btn-function" data-value="pow">
+                    <i class="fas fa-superscript"></i> xⁿ
+                </button>
+                <button class="btn btn-function" data-value="memory-add">
+                    <i class="fas fa-plus"></i> M
+                </button>
+                <button class="btn btn-function" data-value="memory-sub">
+                    <i class="fas fa-minus"></i> M
+                </button>
+                <button class="btn btn-function" data-value="memory-recall">
+                    <i class="fas fa-arrow-right"></i> M
+                </button>
+            </div>
+
+            <!-- Histórico -->
+            <div class="history-panel" id="historyPanel">
+                <div class="history-header">
+                    <span>Histórico</span>
+                    <button id="clearHistoryBtn" class="clear-history-btn">
+                        <i class="fas fa-trash-alt"></i> Limpar
+                    </button>
+                </div>
+                <div class="history-list" id="historyList">
+                    <div class="history-empty">
+                        <i class="fas fa-history"></i>
+                        <p>Nenhum cálculo realizado</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
